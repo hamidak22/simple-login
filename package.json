@@ -1,0 +1,73 @@
+{
+  "name": "taxapp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint src --ext .js,.jsx,.ts,.tsx --fix",
+    "build:prod": "cross-env NEXT_PUBLIC_APP_ENV=production next build",
+    "build:stage": "cross-env NEXT_PUBLIC_APP_ENV=staging next build",
+    "build:uat": "cross-env NEXT_PUBLIC_APP_ENV=uat next build",
+    "build:dev-env": "cross-env NEXT_PUBLIC_APP_ENV=development next build",
+    "build:rel": "cross-env NEXT_PUBLIC_APP_ENV=release next build",
+    "build:hot": "cross-env NEXT_PUBLIC_APP_ENV=hotfix next build",
+    "start:custom": "cross-env HOST=0.0.0.0 PORT=80 next start",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx,ts,tsx}": [
+      "eslint src --ext .js,.jsx,.ts,.tsx --fix",
+      "eslint src --ext .js,.jsx,.ts,.tsx"
+    ],
+    "src/**/*.{js,jsx,ts,tsx,html,css}": [
+      "prettier --config .prettierrc --write"
+    ]
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/server": "^11.11.0",
+    "@emotion/styled": "^11.14.0",
+    "@hookform/error-message": "^2.0.1",
+    "@hookform/resolvers": "^5.0.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/query-sync-storage-persister": "^5.79.0",
+    "@tanstack/react-query": "^5.79.0",
+    "@tanstack/react-query-devtools": "^5.79.0",
+    "@tanstack/react-query-persist-client": "^5.79.0",
+    "@types/stylis": "^4.2.7",
+    "axios": "^1.9.0",
+    "idb": "^8.0.3",
+    "next": "15.3.2",
+    "next-intl": "^4.1.0",
+    "package": "^1.0.1",
+    "phosphor-react": "^1.4.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.56.4",
+    "yup": "^1.6.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.21",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "15.3.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.0",
+    "postcss": "^8.5.3",
+    "prettier": "^3.3.2",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5"
+  },
+  "packageManager": "yarn@4.9.1"
+}
